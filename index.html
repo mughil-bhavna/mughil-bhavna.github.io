@@ -184,7 +184,7 @@
   .hero-names{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(56px,16vw,104px);line-height:1.04;margin-top:14px;letter-spacing:-.01em;
     color:var(--maroon);text-shadow:0 2px 0 rgba(242,213,142,.9),0 12px 28px rgba(156,109,34,.25)}
   .hero-names .ln{display:block}
-  .hero-names .amp{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:.62em;color:var(--gold-3);text-shadow:none;margin:2px 0 6px;line-height:1}
+  .hero-names .amp{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:.62em;color:var(--gold-3);text-shadow:none;margin:.34em 0 .16em;line-height:1.1}
   .hero-names .amp::before,.hero-names .amp::after{content:"";width:min(18vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.hero-names .amp::after{transform:scaleX(-1)}
   .hero-names .amp i{font-style:normal;display:inline-block;animation:ampPulse 3s ease-in-out infinite}
   @keyframes ampPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -198,7 +198,7 @@
   .hero-fade{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease, transform 1.2s ease}
   .opened .hero-fade{opacity:1;transform:none}
   .opened .hf1{transition-delay:.3s}.opened .hf2{transition-delay:.6s}.opened .hf3{transition-delay:2.2s}.opened .hf4{transition-delay:2.8s}
-  .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.4em;color:var(--maroon-2);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;text-indent:.4em;bottom:24px;z-index:3;font-size:10px;letter-spacing:.4em;color:var(--maroon-2);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
   .scroll-cue .mouse{width:22px;height:34px;border:1.5px solid var(--maroon-2);border-radius:12px;position:relative}
   .scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--maroon-2);animation:wheel 1.8s ease-in-out infinite}
   @keyframes wheel{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
