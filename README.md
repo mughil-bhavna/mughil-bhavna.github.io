@@ -21,7 +21,7 @@ Sunday, 21 February 2027 · Thalikettu 6:30 AM at Guruvayur Sree Krishna Temple 
 - `bell.mp3` — temple bell (ghanta) strike, rung when the lamp is lit (the-very-real-horst, CC0, Wikimedia Commons)
 
 ## Deploy
-Hosted on GitHub Pages: https://kasinathkr05.github.io/mughil-bhavna/ (push to `main` to update).
+Hosted on GitHub Pages: https://mughil-bhavna.github.io/ (push to `main` to update).
 
 Or drag this folder onto https://app.netlify.com/drop, or run:
 
