@@ -43,48 +43,86 @@
   img{display:block;max-width:100%}
   .mal{font-family:var(--mal)}
 
-  /* =================== TEMPLE DOOR INTRO =================== */
-  #intro{position:fixed;inset:0;z-index:100;perspective:1600px;overflow:hidden;background:#f6e6c4;
-    transition:opacity 1s ease, visibility 1s ease;transform:translateZ(0);-webkit-transform:translateZ(0)}
+  /* =================== CARVED DOOR INTRO =================== */
+  #intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fbe9c4;
+    transition:opacity 1.1s ease, visibility 1.1s ease;transform:translateZ(0);-webkit-transform:translateZ(0)}
   #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-  /* warm sanctum glow seen through the opening doors */
-  #intro .sanctum{position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 55%,#ffffff 0%,#fff6d8 25%,#ffe2a0 55%,#f3c777 100%);opacity:.0;transition:opacity 1.2s ease}
-  #intro.lit .sanctum{opacity:1}
-  .door{position:absolute;top:0;bottom:0;width:50%;z-index:2;
+  /* sunlit temple seen through the opening doors */
+  #intro .sanctum{position:absolute;inset:0;overflow:hidden;transition:transform 3.4s cubic-bezier(.3,.1,.2,1)}
+  #intro .sanctum img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.55}
+  #intro .sanctum::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,248,226,.55),rgba(255,236,190,.35) 50%,rgba(251,233,196,.9))}
+  #intro .sanctum::after{content:"";position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax;z-index:2;
+    background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 4deg,transparent 4deg 14deg);
+    -webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);
+    opacity:0;transition:opacity 1.4s ease;animation:spin 60s linear infinite}
+  #intro .burst{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 50% 52%,#fff 0,rgba(255,250,230,.9) 18%,rgba(255,231,170,.35) 45%,transparent 70%);opacity:0;transition:opacity 1.6s ease}
+  #intro.open .sanctum{transform:scale(1.12)}
+  #intro.open .sanctum::after{opacity:1}
+  #intro.lit .burst{opacity:.35}
+  #intro.open .burst{opacity:1}
+  .doorway{position:absolute;inset:0;z-index:2;perspective:1500px;transition:transform 3.2s cubic-bezier(.45,.05,.2,1)}
+  #intro.open .doorway{transform:scale(1.28)}
+  .door{position:absolute;top:0;bottom:0;width:50%;z-index:2;overflow:hidden;
     background:
-      radial-gradient(circle,#fff6d8 0 2.2px,#c08f36 3px,transparent 3.8px) 0 0/38px 38px,
-      linear-gradient(90deg,#e7cb90,#f7e8c6 30%,#fdf4de 50%,#f7e8c6 70%,#e7cb90);
-    transition:transform 1.9s cubic-bezier(.6,.02,.25,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .door.l{left:0;transform-origin:left center;box-shadow:inset -8px 0 16px rgba(140,90,20,.22)}
-  .door.r{right:0;transform-origin:right center;box-shadow:inset 8px 0 16px rgba(140,90,20,.22)}
-  .door::before{content:"";position:absolute;inset:22px 18px;border:3px solid #c89a46;border-radius:6px;
-    box-shadow:inset 0 0 0 6px rgba(255,250,236,.8), inset 0 0 0 8px #d4a24c}
-  .door.l::after,.door.r::after{content:"";position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;
-    border:4px solid #d4a24c;box-shadow:0 2px 4px rgba(120,70,10,.35), inset 0 0 0 2px #fff3d0}
-  .door.l::after{right:14px}.door.r::after{left:14px}
-  .door .edge{position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#b98a3c,#f1d38a,#b98a3c)}
+      linear-gradient(90deg,rgba(0,0,0,.28),transparent 14%,transparent 86%,rgba(0,0,0,.28)),
+      repeating-linear-gradient(90deg,rgba(255,220,180,.035) 0 2px,transparent 2px 9px),
+      linear-gradient(180deg,#7a1a17,#5a0f10 45%,#430a0c);
+    transition:transform 2.1s cubic-bezier(.6,.02,.22,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .door.l{left:0;transform-origin:left center}
+  .door.r{right:0;transform-origin:right center}
+  /* brass studs around the edge */
+  .door .studs{position:absolute;inset:8px 10px;
+    background:radial-gradient(circle,#fff0b8 0 1.5px,#d9ab55 2.4px,#7b5217 3.4px,transparent 4px) left top/22px 22px repeat-x,radial-gradient(circle,#fff0b8 0 1.5px,#d9ab55 2.4px,#7b5217 3.4px,transparent 4px) left bottom/22px 22px repeat-x,radial-gradient(circle,#fff0b8 0 1.5px,#d9ab55 2.4px,#7b5217 3.4px,transparent 4px) left top/22px 22px repeat-y,radial-gradient(circle,#fff0b8 0 1.5px,#d9ab55 2.4px,#7b5217 3.4px,transparent 4px) right top/22px 22px repeat-y}
+  /* carved panels with a gold rosette */
+  .door .pn{position:absolute;left:15%;right:15%;border:2px solid #c99a46;
+    box-shadow:inset 0 0 0 4px #4f0d0e,inset 0 0 0 5px rgba(212,162,76,.55),inset 0 0 36px rgba(0,0,0,.5),0 1px 0 rgba(255,220,160,.15)}
+  .door .pn.p1{top:9%;height:39%;border-radius:999px 999px 6px 6px / 120px 120px 6px 6px}
+  .door .pn.p2{top:54%;height:37%;border-radius:6px}
+  .door .pn::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+    background:radial-gradient(circle,#f6dc95 0 5px,#8a5a17 6px 8px,transparent 9px),repeating-conic-gradient(#d4a24c 0 9deg,transparent 9deg 30deg);
+    -webkit-mask:radial-gradient(circle,#000 60%,transparent 63%);mask:radial-gradient(circle,#000 60%,transparent 63%);opacity:.85}
+  .door .knock{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:4px solid #d4a24c;
+    box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 0 0 2px #fff0c0}
+  .door.l .knock{right:16px}.door.r .knock{left:16px}
+  .door .edge{position:absolute;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#8e6420,#f1d38a,#8e6420)}
   .door.l .edge{right:0}.door.r .edge{left:0}
-  #intro.open .door.l{transform:rotateY(-105deg)}
-  #intro.open .door.r{transform:rotateY(105deg)}
+  #intro.open .door.l{transform:rotateY(-108deg)}
+  #intro.open .door.r{transform:rotateY(108deg)}
+  /* palace frame: pillars, cusped arch and lanterns */
+  .portal{position:absolute;inset:0;z-index:4;pointer-events:none;transition:transform 3.2s cubic-bezier(.45,.05,.2,1),opacity 2.2s ease .6s}
+  #intro.open .portal{transform:scale(1.7);opacity:0}
+  .portal .pil{position:absolute;top:0;bottom:0;width:min(9vw,56px);
+    background:linear-gradient(90deg,#d9b878,#fbeccb 30%,#fff7e4 50%,#f3dcae 75%,#c9a15a);
+    box-shadow:0 0 24px rgba(60,10,10,.45)}
+  .portal .pil::before{content:"";position:absolute;inset:0 22%;border-left:1px solid rgba(156,109,34,.45);border-right:1px solid rgba(156,109,34,.45)}
+  .portal .pil::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:46px;background:linear-gradient(180deg,#e9cf98,#c99a46);border-top:3px double #9c6d22}
+  .portal .pil.l{left:0}.portal .pil.r{right:0}
+  .portal .arch{position:absolute;top:0;left:0;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(60,10,10,.4))}
+  .lantern{position:absolute;top:0;width:28px;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+  .lantern.a{left:calc(min(9vw,56px) + 16px)}.lantern.b{right:calc(min(9vw,56px) + 16px);animation-delay:-2s}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 
-  .intro-ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    padding:24px;text-align:center;transition:opacity .8s ease, transform .8s ease}
+  .intro-ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    padding:90px calc(min(9vw,56px) + 18px) 30px;text-align:center;transition:opacity .8s ease, transform .8s ease}
+  .intro-ui::before{content:"";position:absolute;left:50%;top:52%;width:150vw;height:110vh;transform:translate(-50%,-50%);z-index:-1;
+    background:radial-gradient(ellipse at center,rgba(42,4,6,.62),rgba(42,4,6,.25) 45%,transparent 68%)}
   #intro.lit .intro-ui{opacity:0;transform:scale(1.06);pointer-events:none;transition-delay:1.2s}
-  .intro-card{background:radial-gradient(circle at 50% 30%,#fffdf7,#fbefd3);border:1px solid rgba(212,162,76,.8);
-    border-radius:200px 200px 22px 22px;padding:44px 26px 26px;width:min(330px,86vw);box-shadow:0 30px 70px rgba(140,80,10,.28);position:relative}
-  .intro-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,162,76,.45);border-radius:195px 195px 17px 17px;pointer-events:none}
+  .intro-card{position:relative;width:min(320px,100%);padding:0}
   .badge{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 12px;border-radius:999px;border:1px solid rgba(212,162,76,.75);
     background:linear-gradient(180deg,rgba(255,252,242,.92),rgba(251,239,211,.92));box-shadow:0 6px 18px rgba(156,109,34,.15), inset 0 0 0 3px rgba(255,255,255,.6)}
   .badge svg{width:9px;height:30px;flex:none;transform:rotate(-14deg)}
   .badge span{font-family:'Manjari',var(--mal);font-weight:700;font-size:15px;color:var(--maroon-2);letter-spacing:.01em;line-height:1;padding-top:3px}
-  .intro-card .inv{color:var(--gold-3);font-weight:600;font-size:10px;letter-spacing:.32em;line-height:1.9;text-transform:uppercase;margin-top:4px}
+  .intro-card .inv{color:#f2d58e;font-weight:600;font-size:10px;letter-spacing:.34em;line-height:1.9;text-transform:uppercase;margin-top:4px}
   .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 10px}.orn i{width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}.orn b{width:7px;height:7px;background:var(--kumkum);transform:rotate(45deg)}
-  .intro-card .idate{font-family:'Cinzel',serif;font-weight:700;color:var(--kumkum);font-size:14px;letter-spacing:.28em;margin-top:12px}
-  .intro-card .nm{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--maroon);font-size:clamp(32px,9.4vw,40px);line-height:1.1;margin-top:10px}
-  .intro-card .nm b{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;color:var(--gold-3);font-size:.62em;display:block;line-height:1.1;margin:2px 0}
+  #intro .orn b{background:#f2d58e}
+  .intro-card .idate{font-family:'Cinzel',serif;font-weight:700;color:#fbe7bd;font-size:14px;letter-spacing:.3em;margin-top:12px}
+  .intro-card .nm{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(38px,11.5vw,50px);line-height:1.08;margin-top:10px;
+    color:#f6dc95;background:linear-gradient(180deg,#fff4cf,#f2cf7c 55%,#d4a24c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+  .intro-card .nm b{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:.6em;display:block;line-height:1.1;margin:4px 0}
   .lampBtn{position:relative;margin:12px auto 0;width:104px;height:130px;border:none;background:none;cursor:pointer;display:block}
   .lampBtn svg{width:100%;height:100%;overflow:visible}
+  #intro .lampBtn::before{content:"";position:absolute;left:50%;top:40%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.38),transparent 65%)}
   /* lamp parts live inside <use>, so they are switched on with an inherited custom property */
   .flame{transform-box:fill-box;transform-origin:50% 100%;opacity:var(--lamp-on,0);transition:opacity .6s ease;animation:flicker 1.6s ease-in-out infinite}
   .flame.f2{transition-delay:.18s;animation-delay:-.5s}.flame.f3{transition-delay:.36s;animation-delay:-1s}
@@ -95,11 +133,11 @@
     animation:pulse 2.2s ease-out infinite}
   #intro.lit .lampBtn .ring{display:none}
   @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-  .tap-hint{background:var(--maroon);border:1px solid var(--gold);border-radius:999px;padding:10px 22px;color:#fbe7bd;box-shadow:0 10px 24px rgba(74,11,13,.25);font-size:11px;letter-spacing:.35em;text-transform:uppercase;animation:hintGlow 2.2s ease-in-out infinite}
+  .tap-hint{background:linear-gradient(180deg,#f6dc95,#d4a24c);border:1px solid #fff0c0;border-radius:999px;padding:10px 22px;color:var(--maroon);font-weight:700;box-shadow:0 10px 24px rgba(74,11,13,.25);font-size:11px;letter-spacing:.35em;text-transform:uppercase;animation:hintGlow 2.2s ease-in-out infinite}
   @keyframes hintGlow{0%,100%{box-shadow:0 10px 24px rgba(74,11,13,.25),0 0 0 0 rgba(212,162,76,.55)}50%{box-shadow:0 10px 24px rgba(74,11,13,.25),0 0 0 10px rgba(212,162,76,0)}}
   .tap-hint small{display:block;font-family:var(--mal);letter-spacing:.05em;text-transform:none;font-size:13px;margin-top:6px;opacity:.85}
   @keyframes blink{0%,100%{opacity:.5}50%{opacity:1}}
-  .bellTop{position:absolute;top:0;left:50%;width:56px;margin-left:-28px;z-index:6;transform-origin:50% 0;transition:opacity .6s}
+  .bellTop{position:absolute;top:0;left:50%;width:46px;margin-left:-23px;z-index:6;transform-origin:50% 0;transition:opacity .6s}
   #intro.lit .bellTop{animation:ring 1.2s ease-in-out 2}
   #intro.open .bellTop{opacity:0}
   @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}50%{transform:rotate(-14deg)}80%{transform:rotate(8deg)}}
@@ -318,6 +356,47 @@
 
   /* =================== CLOSING / FOOTER =================== */
   #closing{padding-bottom:70px}
+  /* =================== OUR MOMENTS (sticky sideways scroll) =================== */
+  #moments{padding:0;height:420vh;background:linear-gradient(180deg,var(--cream),#fbecd0 20%,#fbecd0 80%,var(--cream))}
+  .mo-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .mo-head{padding:0 20px}
+  .mo-head .script{font-family:'Great Vibes',cursive;color:var(--kumkum);font-size:clamp(30px,8.6vw,42px);line-height:1.1;margin-top:6px}
+  .mo-track{display:flex;align-items:center;gap:26px;padding:34px calc(50vw - min(136px,36vw));will-change:transform}
+  .pola{flex:none;width:min(272px,72vw);background:#fffdf8;padding:11px 11px 0;border-radius:4px;position:relative;
+    box-shadow:0 22px 44px rgba(120,70,20,.22),0 2px 6px rgba(120,70,20,.12);transform:rotate(var(--r,0deg));transition:box-shadow .4s}
+  .pola::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(242,213,142,.75);
+    transform:rotate(calc(var(--r,0deg) * -1.4));box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .pola .ph{aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#f1e2c4}
+  .pola img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s ease}
+  .pola.on img{transform:scale(1)}
+  .pola figcaption{font-family:'Great Vibes',cursive;color:var(--maroon-2);font-size:26px;line-height:1;padding:12px 4px 16px}
+  .pola figcaption small{display:block;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-3);margin-top:7px}
+  .mo-dots{display:flex;justify-content:center;gap:8px}
+  .mo-dots i{width:7px;height:7px;border-radius:50%;background:rgba(156,109,34,.3);transition:all .35s}
+  .mo-dots i.on{width:22px;border-radius:4px;background:var(--kumkum)}
+  .mo-hint{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-3);margin-top:12px;transition:opacity .5s}
+
+  /* =================== CLOSER & CLOSER (scroll-scrubbed video frames) =================== */
+  #kiss{padding:0;height:330vh}
+  .ks-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .ks-stick .script{font-family:'Great Vibes',cursive;color:var(--kumkum);font-size:clamp(30px,8.6vw,42px);line-height:1.1;margin:4px 0 16px}
+  .ks-frame{position:relative;height:min(58svh,540px);aspect-ratio:480/620;max-width:84vw;padding:9px;border-radius:999px 999px 14px 14px / 46% 46% 14px 14px;
+    background:linear-gradient(160deg,#f6dc95,#c99a46 45%,#f2d58e 70%,#b07d2c);box-shadow:0 30px 60px rgba(120,60,10,.3)}
+  .ks-frame::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px solid rgba(255,250,230,.8);pointer-events:none}
+  .ks-frame canvas{width:100%;height:100%;display:block;border-radius:999px 999px 8px 8px / 45% 45% 8px 8px;background:#2b2520;transform:scale(var(--z,1));transform-origin:50% 40%}
+  .ks-clip{width:100%;height:100%;overflow:hidden;border-radius:999px 999px 8px 8px / 45% 45% 8px 8px}
+  .ks-cap{position:relative;height:44px;margin-top:20px;width:100%}
+  .ks-cap span{position:absolute;inset:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--maroon-2);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+  .ks-cap span.on{opacity:1;transform:none}
+  .ks-bar{width:min(220px,60vw);height:3px;border-radius:3px;background:rgba(156,109,34,.2);margin-top:8px;overflow:hidden}
+  .ks-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--kumkum));transform-origin:left;transform:scaleX(0)}
+  .ks-hearts{position:absolute;inset:0;pointer-events:none;overflow:visible}
+  .ks-hearts b{position:absolute;bottom:18%;color:#e0475b;font-size:22px;animation:heartUp 2.4s ease-out forwards}
+  @keyframes heartUp{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-62vh) translateX(var(--dx)) scale(1.1);opacity:0}}
+  .closing-photo{width:min(230px,62vw);aspect-ratio:3/4;margin:0 auto 26px;padding:7px;border-radius:999px 999px 12px 12px / 44% 44% 12px 12px;
+    background:linear-gradient(160deg,#f6dc95,#c99a46 50%,#f2d58e);box-shadow:0 20px 44px rgba(120,60,10,.25)}
+  .closing-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;border-radius:999px 999px 7px 7px / 44% 44% 7px 7px}
+
   .closing{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,6vw,29px);line-height:1.5;color:var(--maroon)}
   .closing-mal{font-family:var(--mal);font-size:clamp(16px,4.6vw,19px);color:var(--kumkum);margin-top:16px;line-height:1.7}
   .sign{font-family:'Great Vibes',cursive;font-size:clamp(40px,11vw,56px);color:var(--maroon);margin-top:8px}
@@ -401,9 +480,17 @@
 
 <!-- =================== TEMPLE DOOR INTRO =================== -->
 <div id="intro">
-  <div class="sanctum"></div>
-  <div class="door l"><i class="edge"></i></div>
-  <div class="door r"><i class="edge"></i></div>
+  <div class="sanctum"><img src="images/temple-1.jpg" alt=""><i class="burst"></i></div>
+  <div class="doorway">
+    <div class="door l"><i class="studs"></i><i class="pn p1"></i><i class="pn p2"></i><i class="knock"></i><i class="edge"></i></div>
+    <div class="door r"><i class="studs"></i><i class="pn p1"></i><i class="pn p2"></i><i class="knock"></i><i class="edge"></i></div>
+  </div>
+  <div class="portal" aria-hidden="true">
+    <svg class="arch" id="archSvg" viewBox="0 0 400 170" preserveAspectRatio="xMidYMin slice"></svg>
+    <i class="pil l"></i><i class="pil r"></i>
+    <svg class="lantern a" viewBox="0 0 28 92"><use href="#lanternSym"/></svg>
+    <svg class="lantern b" viewBox="0 0 28 92"><use href="#lanternSym"/></svg>
+  </div>
   <svg class="bellTop" viewBox="0 0 56 120" aria-hidden="true">
     <path d="M28 0 V44" stroke="#e2b65e" stroke-width="2.4" stroke-dasharray="5 2"/>
     <path d="M28 44 C14 46 12 62 11 80 C10 90 6 94 4 98 H52 C50 94 46 90 45 80 C44 62 42 46 28 44Z" fill="url(#brass)" stroke="#7b5418" stroke-width="1.2"/>
@@ -524,6 +611,39 @@
         <div class="name">Bhavna V.P</div>
         <div class="rel">D/o Prakash V.K &amp; Rajitha T.R</div>
       </div>
+    </div>
+  </section>
+
+  <!-- =================== OUR MOMENTS =================== -->
+  <section id="moments" aria-label="Our moments">
+    <div class="mo-stick">
+      <div class="mo-head">
+        <div class="eyebrow reveal up">Our Moments</div>
+        <div class="script reveal soft d1">little pieces of us</div>
+      </div>
+      <div class="mo-track" id="moTrack">
+        <figure class="pola" style="--r:-3deg"><div class="ph"><img src="images/couple-1.jpg" alt="Mughil and Bhavna" loading="lazy" style="object-position:50% 45%"></div><figcaption>Where it all began<small>fairy lights &amp; first smiles</small></figcaption></figure>
+        <figure class="pola" style="--r:2.5deg"><div class="ph"><img src="images/couple-2.jpg" alt="Mughil and Bhavna" loading="lazy" style="object-position:50% 40%"></div><figcaption>Dancing through life<small>one twirl at a time</small></figcaption></figure>
+        <figure class="pola" style="--r:-2deg"><div class="ph"><img src="images/couple-3.jpg" alt="Mughil and Bhavna" loading="lazy" style="object-position:50% 35%"></div><figcaption>Coffee &amp; conversations<small>our favourite corner</small></figcaption></figure>
+        <figure class="pola" style="--r:3deg"><div class="ph"><img src="images/couple-4.jpg" alt="Mughil and Bhavna" loading="lazy" style="object-position:50% 12%"></div><figcaption>Pretty in pink<small>sunshine &amp; us</small></figcaption></figure>
+        <figure class="pola" style="--r:-2.5deg"><div class="ph"><img src="images/couple-5.jpg" alt="Mughil and Bhavna" loading="lazy" style="object-position:50% 65%"></div><figcaption>Under the blossoms<small>where forever begins</small></figcaption></figure>
+      </div>
+      <div class="mo-dots" id="moDots"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mo-hint" id="moHint">Keep scrolling</div>
+    </div>
+  </section>
+
+  <!-- =================== CLOSER & CLOSER =================== -->
+  <section id="kiss" aria-label="Mughil and Bhavna come closer as you scroll">
+    <div class="ks-stick">
+      <div class="eyebrow">Closer &amp; Closer</div>
+      <div class="script">a love like ours</div>
+      <div class="ks-frame" id="ksFrame">
+        <div class="ks-clip"><canvas id="ksCanvas" width="480" height="620"></canvas></div>
+        <div class="ks-hearts" id="ksHearts"></div>
+      </div>
+      <div class="ks-cap" id="ksCap"><span class="on">Scroll slowly…</span><span>a glance…</span><span>a little closer…</span><span>and closer…</span><span>forever yours ♥</span></div>
+      <div class="ks-bar"><i id="ksBar"></i></div>
     </div>
   </section>
 
@@ -659,6 +779,7 @@
   <!-- =================== CLOSING =================== -->
   <section id="closing">
     <div class="wrap">
+      <div class="closing-photo reveal zoom"><img src="images/couple-5.jpg" alt="Mughil and Bhavna" loading="lazy"></div>
       <svg class="reveal zoom" viewBox="0 0 120 150" style="width:64px;height:80px;margin:0 auto 16px;display:block" aria-hidden="true"><g class="lit-lamp"><use href="#nilavilakku"/></g></svg>
       <p class="closing reveal soft">Your gracious presence and blessings will make our day complete.</p>
       <div class="closing-mal reveal up d1">ഏവരെയും സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</div>
@@ -695,6 +816,16 @@
     <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#8a5d1a"/><stop offset=".35" stop-color="#f3d68c"/><stop offset=".55" stop-color="#d9a84d"/><stop offset="1" stop-color="#7d5216"/>
     </linearGradient>
+    <symbol id="lanternSym" viewBox="0 0 28 92">
+      <path d="M14 0V30" stroke="#c99a46" stroke-width="1.4"/>
+      <circle cx="14" cy="56" r="20" fill="#ffd77a" opacity=".28"/>
+      <path d="M6 34H22L19 38H9Z" fill="#b8892f"/>
+      <path d="M8 38H20Q25 54 20 72H8Q3 54 8 38Z" fill="#ffe7a6" stroke="#9c6d22" stroke-width="1.4"/>
+      <path d="M14 38V72M10 40Q6 55 10 70M18 40Q22 55 18 70" stroke="#c99a46" stroke-width=".9" fill="none"/>
+      <ellipse cx="14" cy="56" rx="4" ry="7" fill="#fff6d0"/>
+      <path d="M8 72H20L17 77H11Z" fill="#b8892f"/>
+      <path d="M14 77V86" stroke="#c99a46" stroke-width="1.2"/><circle cx="14" cy="88" r="3" fill="#b8261d"/>
+    </symbol>
     <radialGradient id="flameG" cx=".5" cy=".7" r=".6">
       <stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd760"/><stop offset=".75" stop-color="#ff8a1c"/><stop offset="1" stop-color="#e2451a" stop-opacity=".2"/>
     </radialGradient>
@@ -868,6 +999,23 @@
     });
   }
 
+  /* ---------- palace arch over the doors (cusped, like a Mughal doorway) ---------- */
+  (function arch() {
+    const svg = $('#archSvg'); if (!svg) return;
+    const bz = (t, a, b, c, d) => { const u = 1 - t; return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d; };
+    const side = (x0, cx1, cx2) => { const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push([bz(t, x0, x0, cx2, 200), bz(t, 128, 66, 34, 24)]); } return pts; };
+    const R = side(364, 364, 258), L = side(36, 36, 142).reverse();
+    const cusp = pts => pts.slice(1).map((p, i) => { const q = pts[i], r = Math.hypot(p[0]-q[0], p[1]-q[1]) * .62; return `A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${p[0].toFixed(1)} ${p[1].toFixed(1)}`; }).join(' ');
+    const open = `M364 170 V128 ${cusp(R)} ${cusp([[200,24], ...L.slice(1)])} V170`;
+    svg.innerHTML = `<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e2"/><stop offset="1" stop-color="#ecd3a0"/></linearGradient></defs>
+      <path d="M0 0 H400 V170 ${open.replace('M364 170', 'H364')} H0 Z" fill="url(#sand)"/>
+      <path d="${open}" fill="none" stroke="#c99a46" stroke-width="3"/>
+      <path d="${open}" fill="none" stroke="#9c6d22" stroke-width="1" transform="translate(0 -6)" opacity=".6"/>
+      <path d="M0 8 H400" stroke="#c99a46" stroke-width="2"/><path d="M0 13 H400" stroke="#c99a46" stroke-width=".8"/>
+      <g fill="#b8261d">${[110, 200, 290].map(x => `<path d="M${x} 16 l4 6 -4 6 -4 -6Z"/>`).join('')}</g>
+      <g fill="none" stroke="#c99a46" stroke-width="1.1">${[[62, 70], [338, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y-30}" r="12"/><circle cx="${x}" cy="${y-30}" r="5" fill="#d4a24c"/>`).join('')}</g>`;
+  })();
+
   /* ---------- open: light the lamp, ring the bell, open the doors ---------- */
   const intro = $('#intro');
   let opened = false;
@@ -982,6 +1130,35 @@
   let lastLit = -1, lastMsg = -1;
 
   /* ---------- scroll-driven effects ---------- */
+  /* ---------- moments + kiss frames ---------- */
+  const moSec = $('#moments'), moTrack = $('#moTrack'), polas = [...$$('.pola')], moDots = [...$$('#moDots i')];
+  const kissSec = $('#kiss'), ksCanvas = $('#ksCanvas'), ksCtx = ksCanvas.getContext('2d'), ksCaps = [...$$('#ksCap span')];
+  const KS_N = 58, ksImgs = [];
+  let ksTarget = 0, ksShown = -1, ksCapI = 0, ksBurst = false, ksLoading = false;
+  function loadKiss() {
+    if (ksLoading) return; ksLoading = true;
+    const order = [0, KS_N - 1]; for (let i = 1; i < KS_N - 1; i++) order.push(i);
+    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (i === ksTarget || ksShown < 0) { ksShown = -1; drawKiss(); } }; im.src = `images/kiss/k${String(i + 1).padStart(2, '0')}.jpg`; ksImgs[i] = im; });
+  }
+  function drawKiss() {
+    if (!ksLoading) return;
+    let i = ksTarget, j = 0;
+    while (j < KS_N && !(ksImgs[i] && ksImgs[i].complete && ksImgs[i].naturalWidth)) { j++; i = Math.max(0, ksTarget - j); }
+    if (j >= KS_N || i === ksShown) return;
+    ksCtx.drawImage(ksImgs[i], 0, 0, 480, 620); ksShown = i;
+  }
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadKiss()), { rootMargin: '150% 0px' }).observe(kissSec);
+  function hearts() {
+    const box = $('#ksHearts');
+    if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+    for (let i = 0; i < 16; i++) setTimeout(() => {
+      const h = document.createElement('b'); h.textContent = ['♥', '♥', '❀', '✦'][i % 4];
+      h.style.left = (10 + Math.random() * 80) + '%'; h.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      h.style.fontSize = (14 + Math.random() * 16) + 'px'; if (i % 4 > 1) h.style.color = '#d4a24c';
+      box.appendChild(h); setTimeout(() => h.remove(), 2500);
+    }, i * 90);
+  }
+
   const heroArt = $('#heroArt'), deep = $('#deepam');
   const tl = $('#timeline'), prog = $('#progress'), pattern = $('#pattern');
   const parImgs = [...$$('.par-img')];
@@ -990,7 +1167,7 @@
   let ticking = false;
   function onScroll() {
     ticking = false;
-    const sy = scrollY, vh = innerHeight, d = document.documentElement;
+    const sy = scrollY, vh = innerHeight, vw = innerWidth, d = document.documentElement;
     prog.style.transform = `scaleX(${sy / (d.scrollHeight - d.clientHeight)})`;
     pattern.style.transform = `translateY(${-(sy * .12) % 90}px)`;
     if (sy < vh * 1.2) heroArt.style.transform = `translateY(${sy * .3}px) scale(${1 + sy / vh * .15})`;
@@ -1012,6 +1189,31 @@
       setTimeout(() => { m.innerHTML = mi < 0 ? '' : `<span class="mal">${deepMsgs[mi][0]}</span>${deepMsgs[mi][1]}`; m.style.opacity = 1; }, 250);
     }
 
+    // our moments: slide the polaroids sideways
+    if (moTrack) {
+      const mp = stickyP(moSec), maxX = moTrack.scrollWidth - innerWidth;
+      moTrack.style.transform = `translate3d(${-mp * maxX}px,0,0)`;
+      let best = 0, bd = 1e9;
+      polas.forEach((c, i) => {
+        const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - vw / 2) / vw;
+        if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+        c.style.transform = `rotate(calc(var(--r) * ${Math.min(1, Math.abs(d) * 2.2).toFixed(2)})) scale(${(1 - Math.min(.14, Math.abs(d) * .2)).toFixed(3)})`;
+      });
+      polas.forEach((c, i) => c.classList.toggle('on', i === best));
+      moDots.forEach((d, i) => d.classList.toggle('on', i === best));
+      $('#moHint').style.opacity = mp > .9 ? 0 : 1;
+    }
+
+    // closer & closer: scrub the couple's video frames
+    const kp = stickyP(kissSec);
+    ksTarget = Math.round(clamp((kp - .04) / .86) * (KS_N - 1));
+    drawKiss();
+    $('#ksBar').style.transform = `scaleX(${kp.toFixed(3)})`;
+    $('#ksCanvas').style.setProperty('--z', (1 + kp * .1).toFixed(3));
+    const ci = kp < .05 ? 0 : kp < .3 ? 1 : kp < .55 ? 2 : kp < .85 ? 3 : 4;
+    if (ci !== ksCapI) { ksCapI = ci; ksCaps.forEach((c, i) => c.classList.toggle('on', i === ci)); }
+    if (kp > .88 && !ksBurst) { ksBurst = true; hearts(); }
+    if (kp < .6) ksBurst = false;
 
     // timeline rail fills as you read
     const tr = tl.getBoundingClientRect();
